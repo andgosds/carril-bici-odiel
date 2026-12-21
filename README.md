@@ -8,9 +8,9 @@ Esta primera entrega incluye los cuadernos **00–05**. Los cuadernos 06–12 se
 
 ## Cómo participar
 
-1. Lee la tarea y su finalidad. Elige la opción **A, B o C** que mejor encaje con los datos y el objetivo. Si dudas, despliega la pista.
+1. Lee la tarea y su finalidad. Elige la opción **A, B o C** que mejor encaje con los datos y el objetivo. Si dudas, abre **Necesito una pista**. Encontrarás una orientación para razonar antes de responder.
 2. Escribe la letra entre las comillas de `mi_eleccion`. Por ejemplo, `mi_eleccion = "B"`. Ejecuta esa celda con **Mayús + Intro**.
-3. Si necesitas revisar tu elección, recibirás una pista específica. Prueba otra vez. Después abre **Ver la decisión razonada** para contrastar tu respuesta con la decisión adoptada en el proyecto.
+3. Si necesitas revisar tu elección, recibirás una explicación sobre la opción que has elegido. Prueba otra vez. Después abre **Ver la decisión razonada** para contrastar tu respuesta con la decisión adoptada en el proyecto.
 4. Responde mentalmente a las preguntas breves antes de abrir **Ver respuesta**. Al terminar, ejecuta el resumen para revisar las decisiones pendientes.
 
 Guarda el cuaderno para conservar tus letras. Al abrirlo de nuevo, puedes ejecutar todas las celdas para reconstruir el recuento. Si lo lees sin ejecutar Python, anota tus elecciones y usa los desplegables. Los resultados y las figuras ya están incluidos.
@@ -23,8 +23,8 @@ Guarda el cuaderno para conservar tus letras. Al abrirlo de nuevo, puedes ejecut
 |---|---|
 | [00 · Planteamiento del problema](00-planteamiento-del-problema.ipynb) | ¿Qué debemos medir para estimar una reparación y qué cubre el estudio? |
 | [01 · Ortofotos y escala](01-ortofotos.ipynb) | ¿Cómo se convierten píxeles en metros y cómo se lleva una fisura al mapa? |
-| [02 · Preparación del carril](02-preparacion-del-carril.ipynb) | ¿Qué bordes incluimos y cómo evitamos que dos grupos compartan la misma escena? |
-| [03 · Visión clásica](03-baseline-vision-clasica.ipynb) | ¿Qué detecta el contraste y por qué más metros no siempre significa mejor detección? |
+| [02 · Preparación del carril](02-preparacion-del-carril.ipynb) | ¿Cómo trazamos los bordes del carril y separamos las imágenes para evaluar la red? |
+| [03 · Visión clásica](03-baseline-vision-clasica.ipynb) | ¿Qué líneas destaca Black-Hat y cómo comprobamos si son fisuras? |
 
 ### Ajuste fino con fotografías y máscaras reales de Multi-Source
 
@@ -50,7 +50,7 @@ Los cuadernos 04 y 05 incluyen todo el código de carga de pesos, ajuste, métri
 
 Para ejecutar el entrenamiento y la inferencia reales hace falta el proyecto completo del curso: `laboratorio.py`, los módulos de `ajuste_multisource/` y de `cuadernos/`, los pesos publicados, la caché de imágenes de Multi-Source y las tiras del Odiel. Esos archivos no se incluyen aquí porque ocupan varios cientos de megabytes y algunos tienen condiciones de uso pendientes de revisión. Con el proyecto completo disponible, cambia `EJECUTAR_MODELO = True` en los cuadernos 04 y 05.
 
-Las respuestas numéricas de las actividades se refieren a la ejecución de referencia. En otro hardware pueden aparecer pequeñas diferencias. El objetivo no es ganar una tabla en Multi-Source, sino encontrar una configuración que mida bien el carril bici. Como todavía no existe una referencia local completa, los metros del Odiel se presentan como candidatos.
+Las respuestas numéricas de las actividades se refieren a la ejecución de referencia. En otro hardware pueden aparecer pequeñas diferencias. El objetivo es comprobar qué modelo mide mejor las fisuras del carril bici. Como todavía no existe una referencia local completa, las cifras del Odiel indican la longitud de posibles fisuras.
 
 ## Datos y créditos
 

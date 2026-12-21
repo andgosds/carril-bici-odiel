@@ -1,210 +1,210 @@
 {
   "4.1": {
     "correcta": "B",
-    "motivo": "Usamos una máscara. Al reducir la marca a su línea central podemos seguir curvas y ramificaciones.",
+    "motivo": "La máscara conserva la forma del trazo. Podemos obtener su línea central y seguir tanto las curvas como las ramificaciones.",
     "pistas": {
-      "A": "Una etiqueta sirve para seleccionar fotos. ¿Dónde están los extremos?",
-      "C": "Dos fisuras de longitudes muy distintas pueden caber en el mismo rectángulo."
+      "A": "La puntuación permite seleccionar imágenes. ¿Dónde buscarías la curva dentro de la foto?",
+      "C": "En el mismo rectángulo caben recorridos de longitudes muy distintas."
     }
   },
   "4.2": {
     "correcta": "C",
-    "motivo": "Ajustamos el último bloque del decodificador y la salida. Los demás pesos conservan lo que ya aprendieron.",
+    "motivo": "Ese bloque recupera detalles de la imagen y la salida asigna una puntuación a cada píxel. Las demás capas conservan sus pesos.",
     "pistas": {
-      "A": "Cambiarlo todo requiere más cálculo. ¿Qué parte toma la decisión final?",
-      "B": "Queremos que una parte de la red aprenda, conservando el resto."
+      "A": "Volverías a entrenar los filtros iniciales y aumentarías el trabajo de cálculo.",
+      "B": "En ese bloque se encuentran precisamente los filtros que queremos conservar."
     }
   },
   "4.3": {
     "correcta": "A",
-    "motivo": "La red original obtiene 0,5572. La mejor copia ajustada llega a 0,5537. Conservamos la original como referencia preferida.",
+    "motivo": "El modelo original alcanza un Dice de 0,5572. La mejor versión ajustada obtiene 0,5537. En esta validación, la original coincide mejor con las anotaciones.",
     "pistas": {
-      "B": "Busca el valor más alto en la columna Dice, no el más bajo de la pérdida.",
-      "C": "La segunda copia mejora a la primera. Compara también con la época 0."
+      "B": "Compara el Dice de la época 1 con el de la época 0. La original también participa en la comparación.",
+      "C": "Es la mejor de las dos versiones ajustadas. ¿Supera también a la original?"
     }
   },
   "4.4": {
     "correcta": "B",
-    "motivo": "Es una omisión. Si falta un extremo, el eje detectado puede ser más corto que la fisura.",
+    "motivo": "El extremo aparece en la anotación y falta en la predicción. Si medimos solo la parte detectada, podemos subestimar la longitud.",
     "pistas": {
-      "A": "En azul hay una marca en la anotación que la red no ha recuperado.",
-      "C": "El verde señala los píxeles que comparten predicción y anotación."
+      "A": "En la figura, las marcas que sobran aparecen en naranja. ¿Qué indica el azul?",
+      "C": "El azul indica qué parte falta. Para afirmar que toda la línea se desplazó tendríamos que comprobar también dónde la dibujó la red."
     }
   },
   "5.1": {
     "correcta": "C",
-    "motivo": "U-Net++ combina información de distintas escalas en varios pasos. Así puede aprovechar el detalle local y la dirección del trazo.",
+    "motivo": "U-Net++ combina información de distintas escalas. La dirección y los detalles locales ayudan a valorar la continuidad, aunque la parte oculta sigue pendiente de comprobación.",
     "pistas": {
-      "A": "El promedio pierde la posición de cada extremo.",
-      "B": "Contar manchas no indica si están alineadas."
+      "A": "Dos fragmentos alineados y dos desalineados pueden tener el mismo fondo y el mismo brillo medio.",
+      "B": "El recuento pierde la posición y la orientación de los extremos."
     }
   },
   "5.2": {
     "correcta": "A",
-    "motivo": "Modificamos el último bloque de combinación y la capa de salida. El resto de la red conserva sus pesos.",
+    "motivo": "Este ajuste modifica cómo se reúnen los detalles y se genera la máscara. Las capas anteriores conservan sus pesos.",
     "pistas": {
-      "B": "La primera capa recibe los píxeles, antes de tener pistas de varias escalas.",
-      "C": "Se puede entrenar todo el modelo, pero dejaríamos de conservar las primeras capas."
+      "B": "Al principio todavía no se han obtenido las características de varias escalas que queremos combinar.",
+      "C": "Cambiarías los filtros iniciales y mantendrías fija la etapa que queremos adaptar."
     }
   },
   "5.3": {
     "correcta": "B",
-    "motivo": "La época 2 alcanza 0,5574 frente a 0,5569 de la original. Esta diferencia pequeña merece una comprobación en prueba.",
+    "motivo": "Alcanza 0,5574 frente a 0,5569 de la original. Conviene comprobar en las imágenes de prueba si esa pequeña ventaja se mantiene.",
     "pistas": {
-      "A": "La primera copia ofrece 0,5558. Compárala con la segunda.",
-      "C": "Un umbral mayor puede perder líneas débiles. La regla de selección utiliza Dice."
+      "A": "Su Dice es 0,5558. Compáralo con los otros dos valores de esa columna.",
+      "C": "El umbral de la original es mayor. ¿Sucede lo mismo con su Dice?"
     }
   },
   "5.4": {
     "correcta": "C",
-    "motivo": "Con 0,50 queda fuera y con 0,05 entra. En el cuaderno 09 repetimos la comparación manteniendo el umbral fijo.",
+    "motivo": "La puntuación de 0,20 supera el umbral de 0,05 de la versión ajustada y queda por debajo de 0,50, el de la original.",
     "pistas": {
-      "A": "Una de las dos versiones exige al menos 0,50.",
-      "B": "El umbral original es el más exigente."
+      "A": "Aunque la puntuación sea la misma, comprueba si 0,20 alcanza el umbral más alto.",
+      "B": "Compara 0,20 con 0,50. ¿Llega al mínimo que exige la original?"
     }
   },
   "0.1": {
     "correcta": "B",
-    "motivo": "Medimos la longitud de los ejes en metros. Después habrá que confirmar qué trazos se van a sellar y el consumo de material por metro.",
+    "motivo": "Para estimar el consumo, multiplicamos los metros que se van a sellar por la cantidad de producto necesaria por metro. Primero habrá que confirmar qué fisuras requieren sellado.",
     "pistas": {
-      "A": "El número de avisos no distingue una fisura corta de una larga.",
-      "C": "Una caja localiza una zona, pero no indica cuánto recorre la línea en su interior."
+      "A": "Una fisura corta y una larga cuentan como una detección cada una, aunque requieren cantidades distintas.",
+      "C": "El rectángulo también incluye pavimento sano. Su superficie depende incluso de la orientación de la fisura."
     }
   },
   "0.2": {
     "correcta": "A",
-    "motivo": "El estudio cubre 896,69 m de recorrido distribuidos en ocho tramos. Las cifras no se extrapolan al resto sin otra inspección.",
+    "motivo": "Hemos estudiado 896,69 m de recorrido en ocho tramos. Para extender la estimación al resto del carril tendríamos que comprobar si esos tramos son representativos.",
     "pistas": {
-      "B": "Los ocho tramos son una muestra, no el carril completo.",
-      "C": "Además de faltar cobertura, todavía faltan mediciones locales y tarifas reales."
+      "B": "Desconocemos si las zonas sin analizar presentan la misma densidad de fisuras.",
+      "C": "Todavía hay que identificar las falsas alarmas, buscar omisiones y decidir qué fisuras se sellarán."
     }
   },
   "0.3": {
     "correcta": "B",
-    "motivo": "Conservamos los metros visibles como candidatos y señalamos la parte dudosa para inspección. La hipótesis no se mezcla con la medición.",
+    "motivo": "Así conservamos la longitud que podemos observar y dejamos constancia de la duda. Una inspección permitirá comprobar si la fisura continúa.",
     "pistas": {
-      "A": "Una línea dibujada por nosotros no confirma la fisura oculta.",
-      "C": "La parte visible sí aporta información útil, aunque la oculta sea dudosa."
+      "A": "La fisura podría terminar o cambiar de dirección dentro de la sombra.",
+      "C": "Hay una parte que sí se distingue. ¿Cómo conservarías esa información?"
     }
   },
   "0.4": {
     "correcta": "C",
-    "motivo": "El inventario conserva el tramo, la geometría, los metros candidatos y si están cerca del borde. El total se puede recalcular a partir de las fichas.",
+    "motivo": "Cada ficha permite localizar el trazo, revisar la medición y registrar la decisión de mantenimiento. Después podemos sumar los metros que se ha decidido sellar.",
     "pistas": {
-      "A": "Sin ubicación no se puede revisar ni asignar el trabajo.",
-      "B": "El tamaño de una red no indica qué partes del carril necesitan reparación."
+      "A": "El total ayuda a planificar, pero ¿cómo localizarían una detección concreta?",
+      "B": "El mapa sirve para orientarse. ¿Cómo sabría la cuadrilla cuánto queda por revisar?"
     }
   },
   "1.1": {
     "correcta": "B",
-    "motivo": "160 × 0,0101359 = 1,621744 m. La cifra se redondea según la precisión que tenga sentido para la obra.",
+    "motivo": "Multiplicamos 160 × 1,01359 = 162,1744 cm. Al dividir entre 100 obtenemos 1,621744 m, aproximadamente 1,62 m.",
     "pistas": {
-      "A": "Eso sería la longitud de unos 16 píxeles, no de 160.",
-      "C": "Comprueba si has multiplicado por diez de más."
+      "A": "Comprueba el orden de magnitud: cada píxel representa algo más de un centímetro. ¿Cuántos centímetros suman 160 píxeles?",
+      "C": "Revisa la conversión de centímetros a metros. Dividir entre diez solo convierte centímetros en decímetros."
     }
   },
   "1.2": {
     "correcta": "A",
-    "motivo": "La ampliación debe cubrir las zonas que faltan y registrar las que no se pueden observar. Una red no puede recuperar evidencia que no existe en la imagen.",
+    "motivo": "Hay que localizar las zonas que faltan y anotar dónde resulta imposible ver el pavimento. Para cubrir esos huecos podemos buscar otras fotografías o visitar el lugar.",
     "pistas": {
-      "B": "Los tramos se eligieron para el estudio; no forman una muestra representativa del total.",
-      "C": "Rellenar los blancos sería inventar observaciones."
+      "B": "Dos imágenes de igual tamaño pueden mostrar cantidades muy distintas de pavimento.",
+      "C": "Cambiar el orden conserva el promedio. ¿Qué sabemos de los tramos que faltan?"
     }
   },
   "1.3": {
     "correcta": "B",
-    "motivo": "Exportamos ejes y bordes como geometrías WKT en EPSG:25829. Así se pueden abrir en QGIS y medir en metros en el plano.",
+    "motivo": "El origen y la escala de la ortofoto permiten situar cada punto en el mapa. Al conservar varios puntos podemos representar también la curva en QGIS.",
     "pistas": {
-      "A": "La fila depende del recorte y no identifica el punto en el terreno.",
-      "C": "La posición en pantalla cambia al ampliar o recortar la imagen."
+      "A": "Las coordenadas del recorte solo dan una posición relativa. Falta su ubicación en la ortofoto.",
+      "C": "Situarías todos los puntos en un mismo lugar y perderías el recorrido de la fisura."
     }
   },
   "1.4": {
     "correcta": "C",
-    "motivo": "Procesamos recortes de las ortofotos originales y los unimos después. Si la línea desaparece al reducir, conviene conservar más resolución o mejorar la captura.",
+    "motivo": "Si la fisura solo se distingue en la original, conviene trabajar con recortes a esa resolución y unir después las predicciones.",
     "pistas": {
-      "A": "La reducción puede hacer desaparecer todavía más el contraste de la línea.",
-      "B": "Interpolar crea píxeles nuevos, pero no recupera una señal que ya no está."
+      "A": "El contraste puede resaltar lo que queda, pero necesitas una referencia para saber qué detalle se perdió.",
+      "B": "Ampliar la imagen interpola los píxeles disponibles. ¿Dónde buscarías la información original?"
     }
   },
   "2.1": {
     "correcta": "B",
-    "motivo": "Seguimos los bordes estimados en cada fila. Los puntos se corrigen donde la sombra o la vegetación dificultan la delimitación.",
+    "motivo": "Seguimos los cambios de anchura y posición del pavimento. Cuando una sombra o la vegetación oculta el borde, revisamos los puntos de referencia.",
     "pistas": {
-      "A": "Una franja rígida no se adapta a los cambios de anchura y posición del carril.",
-      "C": "La imagen también contiene vegetación, calzada y objetos que no pertenecen al carril."
+      "A": "Una misma anchura puede dejar fuera parte del pavimento en una zona e incluir césped en otra.",
+      "C": "En las partes más estrechas incluirías elementos ajenos al pavimento."
     }
   },
   "2.2": {
     "correcta": "C",
-    "motivo": "Incluimos el firme completo y señalamos los avisos próximos al borde. Una fisura puede llegar al lateral, pero una junta también puede producir una falsa alarma.",
+    "motivo": "Así conservamos las posibles fisuras que llegan al lateral y podemos comprobar cuáles de las marcas corresponden a juntas o sombras.",
     "pistas": {
-      "A": "Excluir todos los laterales podría eliminar fisuras que llegan hasta ellos.",
-      "B": "El centro deja fuera parte del pavimento que también hay que revisar."
+      "A": "Una fisura real podría atravesar esa franja. ¿Qué parte de su longitud perderías?",
+      "B": "Una junta o la sombra de un bordillo también puede aparecer dentro de esos límites."
     }
   },
   "2.3": {
     "correcta": "B",
-    "motivo": "Separamos primero las zonas geográficas. Entrenamiento, validación y prueba no comparten tramos ni recortes solapados.",
+    "motivo": "Al separar primero las zonas geográficas, evitamos que los recortes de una misma escena aparezcan en grupos distintos.",
     "pistas": {
-      "A": "Un píxel y su vecino aportan información muy parecida.",
-      "C": "El solape puede trasladar parte de una escena de entrenamiento a la prueba."
+      "A": "Los píxeles vecinos pertenecen a la misma escena. La red ya habría visto partes de la zona que quieres evaluar.",
+      "C": "Dos recortes que se solapan pueden contener exactamente los mismos píxeles de una fisura."
     }
   },
   "2.4": {
     "correcta": "A",
-    "motivo": "La diferencia es aproximadamente 0,73 m. Procede de retirar la franja lateral. Puede contener extremos de fisuras o falsas alarmas; por eso se revisan las fichas de esa zona.",
+    "motivo": "La longitud disminuye en 16,53 − 15,80 = 0,73 m. Para saber qué representa esa diferencia hay que revisar las marcas de ambos márgenes.",
     "pistas": {
-      "B": "Resta 16,53 − 15,80. La diferencia es menor que un metro.",
-      "C": "La red es la misma, pero ha cambiado la zona que aceptamos para medir."
+      "B": "Esa diferencia corresponde a otra comparación, con una banda central fija de 200 píxeles. Aquí solo retiramos 10 píxeles por lado.",
+      "C": "Los 20 cm corresponden a la suma de las anchuras retiradas. Las fisuras pueden recorrer esas franjas en distintas direcciones."
     }
   },
   "3.1": {
     "correcta": "A",
-    "motivo": "Black-Hat calcula un contraste local. Puede detectar fisuras oscuras, pero también juntas, sombras y otras marcas.",
+    "motivo": "Black-Hat estima el fondo mediante un cierre morfológico y le resta la imagen original. El contraste local puede resaltar fisuras, juntas y sombras.",
     "pistas": {
-      "B": "Las coordenadas sirven después para medir y localizar, no para calcular este contraste.",
-      "C": "Black-Hat no tiene pesos entrenables ni utiliza máscaras de entrenamiento."
+      "B": "El brillo global cambia poco si cambias solo el entorno inmediato de un trazo. ¿Qué efecto tendría eso en el contraste local?",
+      "C": "La proporción de píxeles que supera el umbral depende del contraste de cada imagen."
     }
   },
   "3.2": {
     "correcta": "C",
-    "motivo": "En T04 baja del 18,11 % al 6,85 % y después al 3,57 %. El umbral mayor es más exigente y puede perder trazos débiles.",
+    "motivo": "En T04 pasa del 18,11 % al 6,85 % y luego al 3,57 %. Al subir el umbral pueden desaparecer tanto falsas alarmas como fisuras de poco contraste.",
     "pistas": {
-      "A": "Los píxeles de contraste intermedio pueden superar 15 pero no 40.",
-      "B": "Cada nuevo umbral descarta los píxeles que no alcanzan el valor mayor."
+      "A": "Un umbral mayor exige más contraste. Comprueba qué sucede con los píxeles que apenas superaban el primer valor.",
+      "B": "Compara los porcentajes de las filas de 25 y 40. ¿Son iguales?"
     }
   },
   "3.3": {
     "correcta": "B",
-    "motivo": "El total es una medida de las marcas de contraste, no una medición validada de fisuras. Hay que revisar las imágenes y construir una referencia local antes de usarlo para presupuestar.",
+    "motivo": "Varias fisuras pueden recorrer la misma zona. Además, el algoritmo también marca sombras, juntas y bordes. Hay que revisar las imágenes y validar la medición antes de presupuestar.",
     "pistas": {
-      "A": "Una zona oscura puede ser una fisura, pero también una sombra o una junta.",
-      "C": "Un umbral uniforme no enseña al método qué objeto está marcando."
+      "A": "Usar una regla común facilita la comparación, pero una sombra puede superar ese umbral en cualquier tramo.",
+      "C": "Imagina dos fisuras paralelas que recorren todo el tramo. ¿Cuánto sumarían juntas?"
     }
   },
   "3.4": {
     "correcta": "C",
-    "motivo": "La revisión visual permite clasificar las marcas y documentar los errores. Esos ejemplos servirán para construir el conjunto de datos local y decidir si necesitamos una red.",
+    "motivo": "La revisión permite documentar los errores y reservar para una inspección las zonas donde la imagen no basta para decidir.",
     "pistas": {
-      "A": "El contraste no distingue por sí solo qué objeto produce cada marca.",
-      "B": "La sombra también puede ocultar fisuras; hay que revisar, no eliminar toda la zona."
+      "A": "Una sombra intensa puede ser más oscura que una fisura real.",
+      "B": "También podría haber fisuras en las zonas con sombra. ¿Cómo registrarías esa incertidumbre?"
     }
   },
   "4.5": {
     "correcta": "B",
-    "motivo": "Son longitudes de los ejes que la red propone revisar en los ocho tramos. Sin anotaciones locales completas no sabemos cuántos son fisuras reales ni cuántos faltan. Hay que validarlos en el Odiel.",
+    "motivo": "El total disminuye tanto si se eliminan falsas alarmas como si se pierden fisuras reales. Para distinguir ambos casos hay que revisar las mismas zonas en las dos versiones.",
     "pistas": {
-      "A": "Un buen Dice en otras imágenes no confirma los metros de este pavimento.",
-      "C": "Los metros se calculan sobre ejes, no son el número de píxeles marcados."
+      "A": "Los metros que desaparecen también podrían corresponder a fisuras que la nueva versión ha pasado por alto.",
+      "C": "Primero habría que confirmar que los trazos que faltan eran fisuras reales."
     }
   },
   "5.5": {
-    "correcta": "B",
-    "motivo": "Son longitudes de los ejes que la red propone revisar en los ocho tramos. Sin anotaciones locales completas no sabemos cuántos son fisuras reales ni cuántos faltan. Hay que validarlos en el Odiel.",
+    "correcta": "A",
+    "motivo": "Comparar ambas máscaras permite localizar las diferencias. La revisión de la foto y, si hay dudas, la inspección sobre el terreno permiten identificar las nuevas marcas. También conviene buscar trazos que hayan desaparecido.",
     "pistas": {
-      "A": "Un buen Dice en otras imágenes no confirma los metros de este pavimento.",
-      "C": "Los metros se calculan sobre ejes, no son el número de píxeles marcados."
+      "B": "La diferencia es un cambio neto: pueden aparecer marcas nuevas y desaparecer otras. ¿Cómo comprobarías cuáles son reales?",
+      "C": "El Dice se midió en otras fotografías. ¿Qué referencia tienes para estas zonas del Odiel?"
     }
   }
 }
