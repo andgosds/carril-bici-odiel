@@ -4,7 +4,7 @@ Mantenimiento quiere saber **cuántos metros de fisura habrá que reparar y cuá
 
 ![De las fotos de entrenamiento a la revisión del carril](datos/recorrido.png)
 
-Esta primera entrega incluye los cuadernos **00–05**. Los cuadernos 06–12 se añadirán más adelante.
+Esta entrega incluye los cuadernos **00–06**. Puedes completar todos los ejercicios en modo lectura. En el **04** también puedes entrenar U-Net con las fotografías públicas de Multi-Source.
 
 ## Cómo participar
 
@@ -30,8 +30,9 @@ Guarda el cuaderno para conservar tus letras. Al abrirlo de nuevo, puedes ejecut
 
 | Cuaderno | Decisión principal |
 |---|---|
-| [04 · U-Net](04-unet.ipynb) | ¿Qué salida necesita la red y qué versión conservarías? |
+| [04 · U-Net](04-unet.ipynb) | ¿Cómo calculamos Dice, IoU, precisión y exhaustividad? ¿Cómo se ajustan los pesos de U-Net? |
 | [05 · U-Net++](05-unetpp.ipynb) | ¿Cómo cambia la máscara al modificar el umbral? |
+| [06 · DeepLabV3+](06-deeplabv3plus.ipynb) | ¿Cómo ayuda el contexto a distinguir una sombra de una fisura? |
 
 ## Qué necesitas
 
@@ -42,15 +43,29 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Usa un kernel de Python 3 con IPython. En este modo puedes trabajar sin conexión, sin GPU y sin descargar pesos. Las respuestas se corrigen en tu equipo.
+Usa un kernel de Python 3.11 o posterior con IPython. En este modo puedes trabajar sin conexión, sin GPU y sin descargar pesos. Las respuestas se corrigen en tu equipo.
 
-## Ejecución de los modelos
+## Entrenar U-Net en el 04
 
-Los cuadernos 04 y 05 incluyen todo el código de carga de pesos, ajuste, métricas y aplicación al Odiel, pero en este repositorio están configurados con `EJECUTAR_MODELO = False` para que puedan ejecutarse completos con los datos incluidos. En ese modo se muestran las tablas y figuras de la ejecución de referencia. También incluyen una sección **Para profundizar** con la arquitectura explicada, un diagrama comentado y una versión reducida del modelo en PyTorch que puedes ejecutar por separado si tienes PyTorch instalado.
+El [cuaderno 04](04-unet.ipynb) incluye la definición de U-Net, la lectura de fotos y máscaras, la selección de capas, el cálculo de la pérdida, el bucle de entrenamiento, la validación y el guardado. Para calcular las métricas del ejemplo de 15 píxeles basta con Python.
 
-Para ejecutar el entrenamiento y la inferencia reales hace falta el proyecto completo del curso: `laboratorio.py`, los módulos de `ajuste_multisource/` y de `cuadernos/`, los pesos publicados, la caché de imágenes de Multi-Source y las tiras del Odiel. Esos archivos no se incluyen aquí porque ocupan varios cientos de megabytes y algunos tienen condiciones de uso pendientes de revisión. Con el proyecto completo disponible, cambia `EJECUTAR_MODELO = True` en los cuadernos 04 y 05.
+1. Para el ajuste real, instala [PyTorch](https://pytorch.org/get-started/locally/) en el mismo entorno que Jupyter y ejecuta `python -m pip install numpy pillow matplotlib`. Se puede usar CPU o una GPU con CUDA.
+2. Desde [Multi-Source en Zenodo](https://zenodo.org/records/22697998), descarga `03_uav_low_3_10m.zip`, `splits.zip` y `models.zip`. Reserva unos 6 GB para los archivos y su extracción. Descomprime los tres en `multisource/` junto al cuaderno. Comprueba que tienes estas rutas:
 
-Las respuestas numéricas de las actividades se refieren a la ejecución de referencia. En otro hardware pueden aparecer pequeñas diferencias. El objetivo es comprobar qué modelo mide mejor las fisuras del carril bici. Como todavía no existe una referencia local completa, las cifras del Odiel indican la longitud de posibles fisuras.
+   ```text
+   multisource/
+   ├── models/unet_best_by_val_dice.pt
+   ├── splits/final_split_all_groups.csv
+   ├── uav_3_Meter/     (Images/ y Masks/)
+   ├── uav_6_Meter/     (Images/ y Masks/)
+   └── uav_10_Meter/    (Images/ y Masks/)
+   ```
+
+3. En el 04 cambia `EJECUTAR_MODELO = False` a `True`, reinicia el kernel y ejecuta el cuaderno en orden. Compara la época 0 con las dos épocas de ajuste. Cada ejecución reemplaza los resultados de `mis-resultados/`: `pesos/unet_uav.pt` contiene solo los pesos modificables, `unet_epocas.csv` resume el ajuste y `unet_umbrales.csv` detalla la validación. Los pesos iniciales se conservan.
+
+Las imágenes de entrenamiento y validación proceden de Multi-Source. En el 04, las cifras del **Odiel** proceden de la ejecución de referencia del curso. Volver a medir los ocho tramos o entrenar las redes de los cuadernos **05 y 06** requiere el proyecto completo del curso. Para esos dos cuadernos mantén `EJECUTAR_MODELO = False` en esta edición. Los ejemplos opcionales de arquitectura permiten experimentar con PyTorch sin los datos de entrenamiento.
+
+Las respuestas numéricas se refieren a los resultados de referencia. Puede haber pequeñas diferencias al cambiar de equipo. En el Odiel seguimos pendientes de contrastar las detecciones con mediciones de campo.
 
 ## Datos y créditos
 

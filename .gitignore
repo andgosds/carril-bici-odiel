@@ -1,3 +1,6 @@
 mis-resultados/
 __pycache__/
 .ipynb_checkpoints/
+multisource/
+*.zip
+*.pt

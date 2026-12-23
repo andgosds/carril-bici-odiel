@@ -206,5 +206,45 @@
       "B": "La diferencia es un cambio neto: pueden aparecer marcas nuevas y desaparecer otras. ¿Cómo comprobarías cuáles son reales?",
       "C": "El Dice se midió en otras fotografías. ¿Qué referencia tienes para estas zonas del Odiel?"
     }
+  },
+  "6.1": {
+    "correcta": "A",
+    "motivo": "DeepLabV3+ analiza el entorno a varias escalas. Puede relacionar los detalles de la línea con elementos más alejados, como la farola y su sombra.",
+    "pistas": {
+      "B": "Una fisura y una sombra pueden tener tonos muy parecidos.",
+      "C": "El promedio no indica dónde se sitúan la farola y la línea."
+    }
+  },
+  "6.2": {
+    "correcta": "B",
+    "motivo": "El decodificador aprende a utilizar las características disponibles para localizar las fisuras. Los filtros que analizan el contexto conservan sus pesos.",
+    "pistas": {
+      "A": "Modificarías los filtros que queríamos conservar en este experimento.",
+      "C": "Esos bloques modifican las características que se entregan al decodificador. Revisa qué etapa queremos adaptar."
+    }
+  },
+  "6.3": {
+    "correcta": "C",
+    "motivo": "La primera época obtiene un Dice de 0,5217 y la segunda, aproximadamente 0,520. La original sigue por delante de ambas con 0,5227.",
+    "pistas": {
+      "A": "Una pérdida menor indica que el modelo se adapta mejor a los ejemplos de entrenamiento. ¿Cómo se comporta en validación?",
+      "B": "La precisión por sí sola deja fuera las omisiones. Comprueba qué métrica pide el enunciado."
+    }
+  },
+  "6.4": {
+    "correcta": "A",
+    "motivo": "La precisión pasa de aproximadamente 0,56 a 0,60 y la exhaustividad, de 0,49 a 0,46. Una mayor proporción de las marcas es correcta, pero se recupera una proporción menor de la fisura anotada.",
+    "pistas": {
+      "B": "Compara la columna de exhaustividad en las épocas 0 y 1. ¿Se recupera una proporción mayor de los píxeles anotados?",
+      "C": "Revisa el orden de las filas: la época 0 corresponde al modelo original."
+    }
+  },
+  "6.5": {
+    "correcta": "C",
+    "motivo": "Una falsa alarma puede añadir metros a la medición. Hay que revisar las líneas nuevas para saber si son fisuras, juntas o sombras.",
+    "pistas": {
+      "A": "Si acortamos los trazos y todo lo demás se mantiene, ¿en qué dirección cambia la suma?",
+      "B": "Separar el mismo recorrido cambia el número de trazos. ¿Cambia también su longitud total?"
+    }
   }
 }
