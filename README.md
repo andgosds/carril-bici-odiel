@@ -4,16 +4,42 @@ Mantenimiento quiere saber **cuántos metros de fisura habrá que reparar y cuá
 
 ![De las fotos de entrenamiento a la revisión del carril](datos/recorrido.png)
 
-Esta entrega incluye los cuadernos **00–06**. Puedes completar todos los ejercicios en modo lectura. En el **04** también puedes entrenar U-Net con las fotografías públicas de Multi-Source.
+Esta entrega incluye los cuadernos **00–06**. Puedes completar todos los ejercicios en modo lectura. En los cuadernos **04, 05 y 06** también puedes entrenar U-Net, U-Net++ y DeepLabV3+ con las fotografías públicas de Multi-Source.
 
 ## Cómo participar
 
 1. Lee la tarea y su finalidad. Elige la opción **A, B o C** que mejor encaje con los datos y el objetivo. Si dudas, abre **Necesito una pista**. Encontrarás una orientación para razonar antes de responder.
 2. Escribe la letra entre las comillas de `mi_eleccion`. Por ejemplo, `mi_eleccion = "B"`. Ejecuta esa celda con **Mayús + Intro**.
 3. Si necesitas revisar tu elección, recibirás una explicación sobre la opción que has elegido. Prueba otra vez. Después abre **Ver la decisión razonada** para contrastar tu respuesta con la decisión adoptada en el proyecto.
-4. Responde mentalmente a las preguntas breves antes de abrir **Ver respuesta**. Al terminar, ejecuta el resumen para revisar las decisiones pendientes.
+4. Responde mentalmente a las preguntas breves antes de abrir **Ver respuesta**.
+5. En los cuadernos **04 a 06**, completa **Decisión escrita**. Escribe en `mi_epoca` el número de una época de la tabla y en `mi_justificacion` una o dos frases que expliquen tu elección con datos. El resumen deja la actividad pendiente hasta que elijas una época válida y escribas al menos cuatro palabras con letras. El tutor revisará tu razonamiento.
 
-Guarda el cuaderno para conservar tus letras. Al abrirlo de nuevo, puedes ejecutar todas las celdas para reconstruir el recuento. Si lo lees sin ejecutar Python, anota tus elecciones y usa los desplegables. Los resultados y las figuras ya están incluidos.
+Ejecuta la celda de respuesta y la del resumen. Guarda el cuaderno para conservar lo escrito. Si solo quieres revisar tus respuestas, mantén `EJECUTAR_MODELO = False` para evitar repetir el entrenamiento. Si lo lees sin ejecutar Python, anota tus elecciones y usa los desplegables.
+
+## Actualizar los cuadernos
+
+Guarda y cierra los cuadernos abiertos en Jupyter. Desde la carpeta del repositorio, comprueba los cambios:
+
+```sh
+git status --short
+```
+
+Si estás en `main` y el comando anterior no muestra cambios, ejecuta:
+
+```sh
+git pull --ff-only origin main
+python -m jupyterlab
+```
+
+Si tienes respuestas o modificaciones que quieres conservar, puedes descargar una copia nueva en una carpeta vecina. Desde el repositorio anterior:
+
+```sh
+git clone https://github.com/andgosds/carril-bici-odiel.git ../odiel-actualizado
+cd ../odiel-actualizado
+python -m jupyterlab
+```
+
+Tus respuestas se quedan en la carpeta anterior. Para entrenar en la nueva, copia también `multisource/` si ya descargaste los datos. Mantén juntos los cuadernos, `practica.py`, `modelos_uav.py` y `datos/`.
 
 ## Cuadernos disponibles
 
@@ -45,9 +71,9 @@ python -m jupyterlab
 
 Usa un kernel de Python 3.11 o posterior con IPython. En este modo puedes trabajar sin conexión, sin GPU y sin descargar pesos. Las respuestas se corrigen en tu equipo.
 
-## Entrenar U-Net en el 04
+## Entrenar en los cuadernos 04 a 06
 
-El [cuaderno 04](04-unet.ipynb) incluye la definición de U-Net, la lectura de fotos y máscaras, la selección de capas, el cálculo de la pérdida, el bucle de entrenamiento, la validación y el guardado. Para calcular las métricas del ejemplo de 15 píxeles basta con Python.
+El [cuaderno 04](04-unet.ipynb) explica cada paso del ajuste de U-Net. En el 05 y el 06, la definición de las redes, la lectura de datos y la validación están en [modelos_uav.py](modelos_uav.py). En los tres puedes seguir en las celdas qué capas se ajustan, cómo se actualizan los pesos y qué época se conserva.
 
 1. Para el ajuste real, instala [PyTorch](https://pytorch.org/get-started/locally/) en el mismo entorno que Jupyter y ejecuta `python -m pip install numpy pillow matplotlib`. Se puede usar CPU o una GPU con CUDA.
 2. Desde [Multi-Source en Zenodo](https://zenodo.org/records/22697998), descarga `03_uav_low_3_10m.zip`, `splits.zip` y `models.zip`. Reserva unos 6 GB para los archivos y su extracción. Descomprime los tres en `multisource/` junto al cuaderno. Comprueba que tienes estas rutas:
@@ -55,17 +81,35 @@ El [cuaderno 04](04-unet.ipynb) incluye la definición de U-Net, la lectura de f
    ```text
    multisource/
    ├── models/unet_best_by_val_dice.pt
+   ├── models/unetpp_best_by_val_dice.pt
+   ├── models/deeplabv3plus_best_by_val_dice.pt
    ├── splits/final_split_all_groups.csv
    ├── uav_3_Meter/     (Images/ y Masks/)
    ├── uav_6_Meter/     (Images/ y Masks/)
    └── uav_10_Meter/    (Images/ y Masks/)
    ```
 
-3. En el 04 cambia `EJECUTAR_MODELO = False` a `True`, reinicia el kernel y ejecuta el cuaderno en orden. Compara la época 0 con las dos épocas de ajuste. Cada ejecución reemplaza los resultados de `mis-resultados/`: `pesos/unet_uav.pt` contiene solo los pesos modificables, `unet_epocas.csv` resume el ajuste y `unet_umbrales.csv` detalla la validación. Los pesos iniciales se conservan.
+3. En **Configura tu experimento**, activa el entrenamiento y elige un número entero positivo de épocas. Por ejemplo:
 
-Las imágenes de entrenamiento y validación proceden de Multi-Source. En el 04, las cifras del **Odiel** proceden de la ejecución de referencia del curso. Volver a medir los ocho tramos o entrenar las redes de los cuadernos **05 y 06** requiere el proyecto completo del curso. Para esos dos cuadernos mantén `EJECUTAR_MODELO = False` en esta edición. Los ejemplos opcionales de arquitectura permiten experimentar con PyTorch sin los datos de entrenamiento.
+   ```python
+   EJECUTAR_MODELO = True
+   EPOCAS = 3
+   ```
 
-Las respuestas numéricas se refieren a los resultados de referencia. Puede haber pequeñas diferencias al cambiar de equipo. En el Odiel seguimos pendientes de contrastar las detecciones con mediciones de campo.
+4. Reinicia el kernel y ejecuta todas las celdas. La época 0 evalúa los pesos originales. Con `EPOCAS = 3` obtendrás cuatro filas: 0, 1, 2 y 3. Compara el Dice de validación de la última época con el de las anteriores. ¿Con cuál te quedarías?
+
+Cada ejecución parte de los pesos originales y reemplaza los resultados de esa red en `mis-resultados/`. Por ejemplo, en el 04, `pesos/unet_uav.pt` conserva los parámetros entrenables de la mejor época ajustada, `unet_epocas.csv` resume el ajuste y `unet_umbrales.csv` detalla la validación. Copia esos archivos antes de repetir si quieres conservarlos.
+
+**Qué tabla usar:** para las preguntas A, B y C, usa la referencia de dos épocas. Para justificar tu elección, usa tu propia tabla si has entrenado. En modo lectura (`EJECUTAR_MODELO = False`), cambiar `EPOCAS` no modifica los resultados de referencia. Las cifras del **Odiel** corresponden siempre al ensayo del curso. Volver a medir los ocho tramos requiere el proyecto completo con las ortofotos.
+
+**Revisar tu propia elección sin volver a entrenar.** Si ya tienes un ajuste guardado, ejecuta el cuaderno en modo lectura hasta «Decisión escrita». Justo antes de responder, inserta una celda con este código para recuperar la tabla de tu último entrenamiento. Así podrás elegir también épocas posteriores a la segunda.
+
+```python
+import csv
+with open(f'mis-resultados/{clave}_epocas.csv', encoding='utf8', newline='') as archivo:
+    historial = list(csv.DictReader(archivo))
+tabla(historial, columnas)
+```
 
 ## Datos y créditos
 

@@ -23,12 +23,41 @@ def comprobar(numero, eleccion, respuestas):
         print('Revisa tu elección.', pregunta['pistas'][letra], 'Puedes volver a intentarlo.')
 
 
-def resumen(cuaderno, respuestas):
+def justificar(texto, respuestas, *, epoca=None, historial=None):
+    """Comprobar el formato y dejar el razonamiento para revisión humana."""
+    respuestas.pop('justificacion', None)
+    if historial is not None:
+        opciones = [int(fila['epoca']) for fila in historial]
+        if type(epoca) is not int or epoca not in opciones:
+            print('Elige una época de la tabla:', ', '.join(map(str, opciones)))
+            return
+    if not isinstance(texto, str) or sum(any(c.isalpha() for c in palabra)
+                                        for palabra in texto.split()) < 4:
+        print('Pendiente: explica tu decisión en una frase con tus propias palabras.')
+        return
+    respuestas['justificacion'] = texto.strip()
+    if historial is not None:
+        fila = next(f for f in historial if int(f['epoca']) == epoca)
+        print(f"Época elegida: {epoca} · Dice de validación: {float(fila['dice']):.4f}")
+    print('Justificación escrita. Comprueba los criterios y guarda el cuaderno.')
+
+
+def resumen(cuaderno, respuestas, *, requiere_texto=False):
     claves = [k for k in CLAVES if k.startswith(f'{cuaderno}.')]
     pendientes = [k for k in claves if k not in respuestas]
     revisar = [k for k in claves if k in respuestas and respuestas[k] != CLAVES[k]['correcta']]
     bien = len(claves) - len(pendientes) - len(revisar)
-    if not pendientes and not revisar:
+    if requiere_texto:
+        if respuestas.get('justificacion'):
+            print('Justificación escrita. El tutor revisará tu razonamiento.')
+        else:
+            print('Pendiente: elige y justifica tu decisión en la actividad escrita.')
+        if not pendientes and not revisar:
+            print(f'Decisiones correctas: {bien} de {len(claves)}.')
+            if respuestas.get('justificacion'):
+                print('Actividades completadas. Guarda el cuaderno con tus respuestas.')
+            return
+    elif not pendientes and not revisar:
         print(f'Has razonado correctamente las {bien} decisiones. Explica una de ellas con tus palabras.')
         return
     if bien or revisar:
