@@ -1,0 +1,118 @@
+{
+  "anotaciones_sha256": "738c7a971a65f022048fcc06f3c37847c15bde7bec086adee018bd05945b2c63",
+  "torch": "2.15.0+cu132",
+  "dispositivo": "cuda",
+  "lote": 2,
+  "variantes": [
+    {
+      "clave": "unet",
+      "modelo": "U-Net",
+      "version": "original",
+      "epoca": 0,
+      "umbral": 0.25,
+      "umbral_base": 0.25,
+      "pesos_sha256": "4261cefe846efe73ee14e17b229e39d92d1ae18d51b8ebcd1351bef1f60d7b51",
+      "archivo": "unet_original.npz",
+      "sha256": "1841a2c758877ab232009c7ec3d831ef53fb1942d6568f18e965ad7814042b06"
+    },
+    {
+      "clave": "unet",
+      "modelo": "U-Net",
+      "version": "ajustada",
+      "epoca": 2,
+      "umbral": 0.05,
+      "umbral_base": 0.25,
+      "pesos_sha256": "9efd8c868715cef1e6a33ad267ae31e7ac2153b08acb9a6df8c7f9c087175bc7",
+      "archivo": "unet_ajustada.npz",
+      "sha256": "890321cb846608759e80ff66f3d0640462db9debcc91bcb4e9c4dcd148607e19"
+    },
+    {
+      "clave": "unetpp",
+      "modelo": "U-Net++",
+      "version": "original",
+      "epoca": 0,
+      "umbral": 0.5,
+      "umbral_base": 0.5,
+      "pesos_sha256": "e098a521975a291b04e13294b1abf2688aa0bb9457463cfdb2299e4bc385c670",
+      "archivo": "unetpp_original.npz",
+      "sha256": "3e2334a1c0a854f3c008ec9d66036b1ab30194d5940b2faa056f514b1d0f9776"
+    },
+    {
+      "clave": "unetpp",
+      "modelo": "U-Net++",
+      "version": "ajustada",
+      "epoca": 2,
+      "umbral": 0.05,
+      "umbral_base": 0.5,
+      "pesos_sha256": "7032f7c4e47331bd7fbb5503e9022322de65cbb19f75aa972ab99aed79498abb",
+      "archivo": "unetpp_ajustada.npz",
+      "sha256": "156b69b270a95ffc61509ed3370249d5301aa73d81064ba12878559a163b7014"
+    },
+    {
+      "clave": "deeplabv3plus",
+      "modelo": "DeepLabV3+",
+      "version": "original",
+      "epoca": 0,
+      "umbral": 0.15,
+      "umbral_base": 0.15,
+      "pesos_sha256": "3fc2e1d5af52a8e3607bbd8421c683ac905e8998542b30f3013c1d5bdd2cc5b3",
+      "archivo": "deeplabv3plus_original.npz",
+      "sha256": "5af3dc2cedcd236c176d7d69d319c1cb01cb45b3e7483bef0c43002638b3d06c"
+    },
+    {
+      "clave": "deeplabv3plus",
+      "modelo": "DeepLabV3+",
+      "version": "ajustada",
+      "epoca": 1,
+      "umbral": 0.05,
+      "umbral_base": 0.15,
+      "pesos_sha256": "839997dd4ad079bb170e311c2f634f40070aa091ad569bcda302bf7bbf4de207",
+      "archivo": "deeplabv3plus_ajustada.npz",
+      "sha256": "ea160a01fe8e5efcafbb73b4c4a2fb5898ca126d04431f87319baaafd8922042"
+    },
+    {
+      "clave": "segformer",
+      "modelo": "SegFormer",
+      "version": "original",
+      "epoca": 0,
+      "umbral": 0.45,
+      "umbral_base": 0.45,
+      "pesos_sha256": "6650e3a90f9a7ee3e65199454b8a5ee4b2cba41afed774af25b4ce3b87ea8634",
+      "archivo": "segformer_original.npz",
+      "sha256": "f9d9d8babae0bf6530e9e49a51c6638b31f845b8a8b10414280c284713af899f"
+    },
+    {
+      "clave": "segformer",
+      "modelo": "SegFormer",
+      "version": "ajustada",
+      "epoca": 1,
+      "umbral": 0.15,
+      "umbral_base": 0.45,
+      "pesos_sha256": "f5043c42dac63988c9e8ee698926f68ea435d13e4c16e8922844c0975473c855",
+      "archivo": "segformer_ajustada.npz",
+      "sha256": "3f94f4f1c6d2578e40d1fb2e2986792fa7f679fd35df194d050ba2def963162c"
+    },
+    {
+      "clave": "crackformer",
+      "modelo": "CrackFormer-II",
+      "version": "original",
+      "epoca": 0,
+      "umbral": 0.25,
+      "umbral_base": 0.25,
+      "pesos_sha256": "5574787c4d2592ff32186907b1f32c9ad98852f90f777080176417310edd770c",
+      "archivo": "crackformer_original.npz",
+      "sha256": "a3996402f98549dbad4b0f096d60e3453676e0475d03803e27b3094e11b86753"
+    },
+    {
+      "clave": "crackformer",
+      "modelo": "CrackFormer-II",
+      "version": "ajustada",
+      "epoca": 2,
+      "umbral": 0.2,
+      "umbral_base": 0.25,
+      "pesos_sha256": "b1e93eeaf7961b658e6e4584c0ea4a4aa944e3eaa55e9847ec1ea36c622a0dd9",
+      "archivo": "crackformer_ajustada.npz",
+      "sha256": "4668da4d281a97e84e7b389da0831416f99e224495096b149b1e24c29f08e106"
+    }
+  ]
+}

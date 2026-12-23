@@ -470,5 +470,29 @@
       "A": "Varias fisuras pueden recorrer el mismo tramo. Su longitud acumulada puede superar la del carril.",
       "C": "El Dice mejoró en Multi-Source. ¿Qué sabemos del error de longitud en este pavimento?"
     }
+  },
+  "13.1": {
+    "correcta": "B",
+    "motivo": "Una foto usada para corregir decisiones ya forma parte del desarrollo. La evaluación final requiere otros tramos que no hayan intervenido en esas decisiones.",
+    "pistas": {
+      "A": "El umbral se habría elegido mirando precisamente las respuestas de la prueba.",
+      "C": "Una copia girada conserva el mismo pavimento y la misma fisura."
+    }
+  },
+  "13.2": {
+    "correcta": "C",
+    "motivo": "Una zona ilegible queda fuera del recuento para las diez variantes. Si es importante, se fotografía de nuevo o se visita.",
+    "pistas": {
+      "A": "La oscuridad impide saber si hay una fisura.",
+      "B": "La zona evaluada cambiaría según la red."
+    }
+  },
+  "13.3": {
+    "correcta": "A",
+    "motivo": "DeepLabV3+ ajustada presenta el menor MAE de esta muestra. Conviene revisar dónde sitúa los ejes y qué falsas alarmas produce antes de recomendarla.",
+    "pistas": {
+      "B": "El solapamiento y la longitud del eje pueden dar clasificaciones distintas.",
+      "C": "Una longitud elevada también puede proceder de falsas alarmas."
+    }
   }
 }
