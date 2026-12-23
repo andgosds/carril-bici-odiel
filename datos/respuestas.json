@@ -63,6 +63,150 @@
       "B": "Compara 0,20 con 0,50. ¿Llega al mínimo que exige la original?"
     }
   },
+  "6.1": {
+    "correcta": "A",
+    "motivo": "DeepLabV3+ analiza el entorno a varias escalas. Puede relacionar los detalles de la línea con elementos más alejados, como la farola y su sombra.",
+    "pistas": {
+      "B": "Una fisura y una sombra pueden tener tonos muy parecidos.",
+      "C": "El promedio no indica dónde se sitúan la farola y la línea."
+    }
+  },
+  "6.2": {
+    "correcta": "B",
+    "motivo": "El decodificador aprende a utilizar las características disponibles para localizar las fisuras. Los filtros que analizan el contexto conservan sus pesos.",
+    "pistas": {
+      "A": "Modificarías los filtros que queríamos conservar en este experimento.",
+      "C": "Esos bloques modifican las características que se entregan al decodificador. Revisa qué etapa queremos adaptar."
+    }
+  },
+  "6.3": {
+    "correcta": "C",
+    "motivo": "La primera época obtiene un Dice de 0,5217 y la segunda, aproximadamente 0,520. La original sigue por delante de ambas con 0,5227.",
+    "pistas": {
+      "A": "Una pérdida menor indica que el modelo se adapta mejor a los ejemplos de entrenamiento. ¿Cómo se comporta en validación?",
+      "B": "La precisión por sí sola deja fuera las omisiones. Comprueba qué métrica pide el enunciado."
+    }
+  },
+  "6.4": {
+    "correcta": "A",
+    "motivo": "La precisión pasa de aproximadamente 0,56 a 0,60 y la exhaustividad, de 0,49 a 0,46. Una mayor proporción de las marcas es correcta, pero se recupera una proporción menor de la fisura anotada.",
+    "pistas": {
+      "B": "Compara la columna de exhaustividad en las épocas 0 y 1. ¿Se recupera una proporción mayor de los píxeles anotados?",
+      "C": "Revisa el orden de las filas: la época 0 corresponde al modelo original."
+    }
+  },
+  "7.1": {
+    "correcta": "B",
+    "motivo": "La atención permite relacionar zonas alejadas. La posición y el aspecto de los fragmentos aportan indicios sobre su continuidad.",
+    "pistas": {
+      "A": "El porcentaje resume la imagen, pero pierde la posición de cada fragmento.",
+      "C": "Con solo el color local, ¿cómo podría influir el fragmento del otro lado de la sombra?"
+    }
+  },
+  "7.2": {
+    "correcta": "C",
+    "motivo": "Las imágenes de validación permiten elegir la época y el umbral. Conservamos las 64 de prueba para evaluar después la decisión.",
+    "pistas": {
+      "A": "La red ya está adaptando los pesos a esas imágenes. ¿Cómo comprobarías su rendimiento en ejemplos distintos?",
+      "B": "Si eliges la época con esas fotografías, habrán influido en la selección. Necesitarías otras para la evaluación final."
+    }
+  },
+  "7.3": {
+    "correcta": "A",
+    "motivo": "El Dice llega a 0,5271 en la primera época y baja a 0,5243 en la segunda, aunque la pérdida de entrenamiento sigue disminuyendo.",
+    "pistas": {
+      "B": "La menor pérdida de entrenamiento y el mayor Dice de validación pueden corresponder a épocas distintas.",
+      "C": "El Dice inicial es 0,5243. ¿Alguna de las otras filas supera ese valor?"
+    }
+  },
+  "7.4": {
+    "correcta": "B",
+    "motivo": "La prueba permite comprobar si la ventaja se mantiene en otras imágenes. Para estimar el error en metros del Odiel necesitaremos además una referencia local.",
+    "pistas": {
+      "A": "Ya utilizaste esas imágenes para escoger la época. Repetir la medición sobre ellas aporta poca información nueva.",
+      "C": "Si seleccionas el umbral con la prueba, la evaluación deja de ser independiente."
+    }
+  },
+  "8.1": {
+    "correcta": "C",
+    "motivo": "Registramos el punto de partida como época 0. Al comparar ambas versiones en las mismas fotos podemos observar qué cambia al ajustar el modelo.",
+    "pistas": {
+      "A": "Esa comparación también cambiaría el punto de partida. ¿Qué resultado obtendrías con los pesos originales?",
+      "B": "Los conjuntos pueden tener dificultades distintas. ¿Cómo separarías ese efecto del ajuste?"
+    }
+  },
+  "8.2": {
+    "correcta": "A",
+    "motivo": "En esta práctica se actualizan 2.891 parámetros de esas capas. Los bloques de atención conservan sus pesos.",
+    "pistas": {
+      "B": "El objetivo incluye mantener fijos también los bloques de atención más cercanos a la salida.",
+      "C": "El umbral modifica la decisión sobre cada píxel, pero ¿qué pesos aprenderían de las nuevas imágenes?"
+    }
+  },
+  "8.3": {
+    "correcta": "B",
+    "motivo": "El Dice pasa de 0,1697 a 0,1767 y después a 0,1857. Seleccionamos el modelo obtenido tras la segunda época.",
+    "pistas": {
+      "A": "El modelo original obtiene 0,1697. Compáralo con los dos valores posteriores.",
+      "C": "La primera época mejora el punto de partida. ¿Qué ocurre en la segunda?"
+    }
+  },
+  "8.4": {
+    "correcta": "C",
+    "motivo": "El 13,46 % de 100 equivale a unos 13 aciertos. La precisión se ha calculado sobre píxeles marcados; para valorar los metros de sellado se necesita otra medición.",
+    "pistas": {
+      "A": "El 86,54 % es el porcentaje complementario. ¿Describe los aciertos o las falsas alarmas?",
+      "B": "Eso correspondería a una precisión de 0,50. Compara ese valor con el de la tabla."
+    }
+  },
+  "9.1": {
+    "correcta": "B",
+    "motivo": "U-Net++ ajustada alcanza 0,5574 y U-Net original, 0,5572. La ventaja es muy pequeña. Aún hay que comprobar qué sucede en las imágenes de prueba.",
+    "pistas": {
+      "A": "Su Dice es 0,5572. Revisa si otra versión supera ese valor por unas milésimas o menos.",
+      "C": "Su Dice es 0,5569. Compáralo con el que obtiene la misma arquitectura tras el ajuste."
+    }
+  },
+  "9.2": {
+    "correcta": "A",
+    "motivo": "Su error medio es de 301,35 píxeles, el menor de la tabla. U-Net++ ajustada alcanza el mayor Dice, pero su error de longitud es de 310,63 píxeles.",
+    "pistas": {
+      "B": "Esta versión destaca por su Dice. Compara su error de longitud con el de la misma red antes del ajuste.",
+      "C": "Mejora respecto a SegFormer original. ¿Tiene también el menor error entre todas las redes?"
+    }
+  },
+  "9.3": {
+    "correcta": "C",
+    "motivo": "Con el umbral fijo, el Dice baja de 0,5167 a 0,5099 tras el ajuste. La versión ajustada obtiene 0,5188 al usar 0,05. El cambio de pesos por sí solo no explica la mejora observada.",
+    "pistas": {
+      "A": "Además de los pesos, cambia la puntuación que necesita un píxel para entrar en la máscara.",
+      "B": "Una diferencia de dificultad entre las fotografías también cambiaría el resultado."
+    }
+  },
+  "9.4": {
+    "correcta": "B",
+    "motivo": "Primero contrastamos las líneas con la fotografía. Si la sombra impide decidir, registramos la duda para comprobarla en campo.",
+    "pistas": {
+      "A": "Ambas versiones pueden confundir el mismo borde de sombra con una fisura.",
+      "C": "También podrías dejar fuera fisuras reales. ¿Cómo conservarías la información sobre la zona pendiente?"
+    }
+  },
+  "9.5": {
+    "correcta": "A",
+    "motivo": "Los 107 trazos suman 75,97 m. La inspección permite confirmar la longitud que requiere tratamiento. Para calcular la compra también necesitamos el rendimiento del producto.",
+    "pistas": {
+      "B": "La validación se hizo en otras imágenes y midió el solapamiento de máscaras. ¿Quién ha confirmado esos metros en el Odiel?",
+      "C": "Varias redes pueden cometer el mismo error. Promediar sus resultados no permite identificar qué fisuras necesitan sellado."
+    }
+  },
+  "9.6": {
+    "correcta": "C",
+    "motivo": "Separar las zonas nos permite entrenar con ejemplos locales y medir después el error en metros sobre tramos independientes. Podemos comparar ese error con el límite de mantenimiento.",
+    "pistas": {
+      "A": "Si la red ha confundido una junta con una fisura, esa etiqueta le enseñaría a repetir el error.",
+      "B": "Faltarían los casos difíciles y la evaluación reutilizaría imágenes conocidas por la red."
+    }
+  },
   "0.1": {
     "correcta": "B",
     "motivo": "Para estimar el consumo, multiplicamos los metros que se van a sellar por la cantidad de producto necesaria por metro. Primero habrá que confirmar qué fisuras requieren sellado.",
@@ -191,6 +335,102 @@
       "B": "También podría haber fisuras en las zonas con sombra. ¿Cómo registrarías esa incertidumbre?"
     }
   },
+  "10.1": {
+    "correcta": "C",
+    "motivo": "La esqueletización reduce la máscara a un eje fino. Medimos el recorrido de ese eje y sumamos cada rama una sola vez. Conviene revisar las bifurcaciones que genere el proceso.",
+    "pistas": {
+      "A": "Al ensanchar la máscara aumenta el área, aunque la curva mantenga su longitud.",
+      "B": "En una línea gruesa contarías varios píxeles a lo ancho en cada posición del recorrido."
+    }
+  },
+  "10.2": {
+    "correcta": "B",
+    "motivo": "La longitud es √(100² + 100²) = 100√2 píxeles. Al multiplicar por 0,0101359 m por píxel obtenemos aproximadamente 1,4334 m.",
+    "pistas": {
+      "A": "Ese resultado corresponde a uno de los catetos. ¿Cuánto mide la hipotenusa?",
+      "C": "Sumar ambos catetos mide un recorrido con un giro de 90°. La fisura sigue una recta entre los extremos."
+    }
+  },
+  "10.3": {
+    "correcta": "B",
+    "motivo": "El inventario recoge trazos detectados automáticamente. La cuadrilla tendrá que confirmar cuáles son fisuras, buscar omisiones y decidir qué zonas necesitan sellado.",
+    "pistas": {
+      "A": "Una fisura puede producir varios trazos y algunas marcas pueden ser falsas alarmas. Falta decidir el tratamiento.",
+      "C": "El inventario cubre los ocho tramos seleccionados. ¿Qué información tenemos sobre las zonas restantes?"
+    }
+  },
+  "10.4": {
+    "correcta": "A",
+    "motivo": "La diferencia entre 16,53 y 15,80 m indica cuánto cambia la medición. La revisión de los laterales permite distinguir los extremos de fisuras de las juntas y las sombras.",
+    "pistas": {
+      "B": "Excluir los márgenes también puede cortar fisuras que llegan hasta el bordillo.",
+      "C": "La cobertura completa conserva también las posibles falsas alarmas. ¿Qué confirma que esas líneas sean fisuras?"
+    }
+  },
+  "11.1": {
+    "correcta": "C",
+    "motivo": "T08 alcanza 38,81 m de posibles fisuras por cada 100 m de carril. Esta cifra permite comparar tramos de distinta longitud, aunque T08 solo mida unos 42,6 m.",
+    "pistas": {
+      "A": "T03 reúne 19,78 m de posibles fisuras, pero también es el tramo más largo. Su densidad es de 8,47 m por cada 100 m.",
+      "B": "T05 tiene 17,03 m por cada 100 m. Comprueba si hay otro tramo con una cifra mayor en esa columna."
+    }
+  },
+  "11.2": {
+    "correcta": "B",
+    "motivo": "La celda se completa cuando existe una medición independiente. Reservamos el cero para una inspección que confirma que no hay fisuras en la zona evaluada.",
+    "pistas": {
+      "A": "Un cero se interpretaría como el resultado de una medición y alteraría el cálculo del error.",
+      "C": "Si se compara esa cifra con la predicción, el error parecerá cero aunque el tramo siga sin inspeccionarse."
+    }
+  },
+  "11.3": {
+    "correcta": "A",
+    "motivo": "Los errores absolutos del sistema 2 son 1, 1 y 2 m: la media es 1,33 m. Los del sistema 1 son 6, 6 y 0 m: la media es 4 m. El sistema 2 gana de media, aunque el sistema 1 acierta exactamente en el tercer tramo.",
+    "pistas": {
+      "B": "El sistema 1 acierta en el tercer tramo. ¿Cuánto pesan en la media las desviaciones de los otros dos?",
+      "C": "Los errores con signo suman cero en ambos casos. Al tomar valores absolutos, los excesos y las omisiones dejan de compensarse."
+    }
+  },
+  "11.4": {
+    "correcta": "C",
+    "motivo": "Anotamos las superficies y los ejes en zonas variadas. Separamos los tramos antes de recortar las fotos y contrastamos una muestra con mediciones de campo.",
+    "pistas": {
+      "A": "La muestra dejaría fuera las fisuras que ninguna de las redes ha encontrado.",
+      "B": "Los desacuerdos son útiles para investigar fallos, pero las cinco redes también pueden equivocarse a la vez."
+    }
+  },
+  "12.1": {
+    "correcta": "B",
+    "motivo": "De los 100 m detectados, 100 × 0,75 = 75 m son fisuras reales. Como esos 75 m representan el 75 % de la longitud real, estimamos 75 / 0,75 = 100 m de fisuras. Se sellará el 80 %: 100 × 0,80 = 80 m.",
+    "pistas": {
+      "A": "Has aplicado el 80 % solo a la parte detectada correctamente. ¿Qué pasa con las fisuras que la red ha omitido?",
+      "C": "Esa es la longitud total estimada de las fisuras. Comprueba qué proporción se ha decidido sellar."
+    }
+  },
+  "12.2": {
+    "correcta": "B",
+    "motivo": "8,93 / 5 = 1,786. Redondeamos hacia arriba porque los envases se venden completos. Con dos envases disponemos de 10 kg.",
+    "pistas": {
+      "A": "Con un envase dispondrías de 5 kg. Comparado con el consumo previsto, ¿cuánto te faltaría?",
+      "C": "La estimación ya incluye las pérdidas de aplicación. Comprueba si puedes cubrirla con un envase menos."
+    }
+  },
+  "12.3": {
+    "correcta": "C",
+    "motivo": "Sumamos las tres partidas: 76,00 € + 283,46 € + 90,00 € = 449,46 € sin IVA. Los importes pertenecen a la simulación.",
+    "pistas": {
+      "A": "Has sumado material y desplazamiento. Falta incluir el trabajo de la cuadrilla.",
+      "B": "Has incluido el material y la mano de obra. ¿Cómo llega el equipo al carril?"
+    }
+  },
+  "12.4": {
+    "correcta": "B",
+    "motivo": "Hay que confirmar el alcance con mantenimiento, revisar las mediciones, comprobar el rendimiento del producto y actualizar los precios del material, la mano de obra y los desplazamientos.",
+    "pistas": {
+      "A": "Falta comprobar cuántos metros requieren intervención y cuánto producto se consume por metro.",
+      "C": "El promedio sigue dependiendo de supuestos ficticios. ¿Qué valores se han verificado en la obra?"
+    }
+  },
   "4.5": {
     "correcta": "B",
     "motivo": "El total disminuye tanto si se eliminan falsas alarmas como si se pierden fisuras reales. Para distinguir ambos casos hay que revisar las mismas zonas en las dos versiones.",
@@ -207,44 +447,28 @@
       "C": "El Dice se midió en otras fotografías. ¿Qué referencia tienes para estas zonas del Odiel?"
     }
   },
-  "6.1": {
-    "correcta": "A",
-    "motivo": "DeepLabV3+ analiza el entorno a varias escalas. Puede relacionar los detalles de la línea con elementos más alejados, como la farola y su sombra.",
-    "pistas": {
-      "B": "Una fisura y una sombra pueden tener tonos muy parecidos.",
-      "C": "El promedio no indica dónde se sitúan la farola y la línea."
-    }
-  },
-  "6.2": {
-    "correcta": "B",
-    "motivo": "El decodificador aprende a utilizar las características disponibles para localizar las fisuras. Los filtros que analizan el contexto conservan sus pesos.",
-    "pistas": {
-      "A": "Modificarías los filtros que queríamos conservar en este experimento.",
-      "C": "Esos bloques modifican las características que se entregan al decodificador. Revisa qué etapa queremos adaptar."
-    }
-  },
-  "6.3": {
-    "correcta": "C",
-    "motivo": "La primera época obtiene un Dice de 0,5217 y la segunda, aproximadamente 0,520. La original sigue por delante de ambas con 0,5227.",
-    "pistas": {
-      "A": "Una pérdida menor indica que el modelo se adapta mejor a los ejemplos de entrenamiento. ¿Cómo se comporta en validación?",
-      "B": "La precisión por sí sola deja fuera las omisiones. Comprueba qué métrica pide el enunciado."
-    }
-  },
-  "6.4": {
-    "correcta": "A",
-    "motivo": "La precisión pasa de aproximadamente 0,56 a 0,60 y la exhaustividad, de 0,49 a 0,46. Una mayor proporción de las marcas es correcta, pero se recupera una proporción menor de la fisura anotada.",
-    "pistas": {
-      "B": "Compara la columna de exhaustividad en las épocas 0 y 1. ¿Se recupera una proporción mayor de los píxeles anotados?",
-      "C": "Revisa el orden de las filas: la época 0 corresponde al modelo original."
-    }
-  },
   "6.5": {
     "correcta": "C",
     "motivo": "Una falsa alarma puede añadir metros a la medición. Hay que revisar las líneas nuevas para saber si son fisuras, juntas o sombras.",
     "pistas": {
       "A": "Si acortamos los trazos y todo lo demás se mantiene, ¿en qué dirección cambia la suma?",
       "B": "Separar el mismo recorrido cambia el número de trazos. ¿Cambia también su longitud total?"
+    }
+  },
+  "7.5": {
+    "correcta": "A",
+    "motivo": "Esos elementos pueden originar líneas largas. Compararlas con las fotos permite investigar la sospecha. Para medir el error global también hacen falta otras zonas, incluidas las que no tienen marcas.",
+    "pistas": {
+      "B": "Esas zonas ayudan a buscar omisiones. ¿Dónde buscarías una marca que sobra?",
+      "C": "Si revisas únicamente aciertos conocidos, quedarán fuera las marcas dudosas que quieres investigar."
+    }
+  },
+  "8.5": {
+    "correcta": "B",
+    "motivo": "Un total elevado puede deberse a ramificaciones reales o a errores. El mapa y las anotaciones independientes permiten localizar el origen de la diferencia.",
+    "pistas": {
+      "A": "Varias fisuras pueden recorrer el mismo tramo. Su longitud acumulada puede superar la del carril.",
+      "C": "El Dice mejoró en Multi-Source. ¿Qué sabemos del error de longitud en este pavimento?"
     }
   }
 }

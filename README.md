@@ -4,7 +4,7 @@ Mantenimiento quiere saber **cuántos metros de fisura habrá que reparar y cuá
 
 ![De las fotos de entrenamiento a la revisión del carril](datos/recorrido.png)
 
-Esta entrega incluye los cuadernos **00–06**. Puedes completar todos los ejercicios en modo lectura. En los cuadernos **04, 05 y 06** también puedes entrenar U-Net, U-Net++ y DeepLabV3+ con las fotografías públicas de Multi-Source.
+La serie completa incluye los **13 cuadernos del 00 al 12**. Puedes resolver todas las actividades con los datos incluidos. En los cuadernos **04–08** también puedes entrenar las cinco redes con las fotografías públicas de Multi-Source.
 
 ## Cómo participar
 
@@ -12,7 +12,7 @@ Esta entrega incluye los cuadernos **00–06**. Puedes completar todos los ejerc
 2. Escribe la letra entre las comillas de `mi_eleccion`. Por ejemplo, `mi_eleccion = "B"`. Ejecuta esa celda con **Mayús + Intro**.
 3. Si necesitas revisar tu elección, recibirás una explicación sobre la opción que has elegido. Prueba otra vez. Después abre **Ver la decisión razonada** para contrastar tu respuesta con la decisión adoptada en el proyecto.
 4. Responde mentalmente a las preguntas breves antes de abrir **Ver respuesta**.
-5. En los cuadernos **04 a 06**, completa **Decisión escrita**. Escribe en `mi_epoca` el número de una época de la tabla y en `mi_justificacion` una o dos frases que expliquen tu elección con datos. El resumen deja la actividad pendiente hasta que elijas una época válida y escribas al menos cuatro palabras con letras. El tutor revisará tu razonamiento.
+5. Desde el **04 hasta el 12**, completa **Decisión escrita**. Escribe en `mi_justificacion` una o dos frases que expliquen tu elección con datos. En el **04–08**, elige además en `mi_epoca` una época de la tabla. El resumen comprueba que hayas escrito al menos cuatro palabras con letras y, cuando corresponda, una época válida. El tutor revisará tu razonamiento.
 
 Ejecuta la celda de respuesta y la del resumen. Guarda el cuaderno para conservar lo escrito. Si solo quieres revisar tus respuestas, mantén `EJECUTAR_MODELO = False` para evitar repetir el entrenamiento. Si lo lees sin ejecutar Python, anota tus elecciones y usa los desplegables.
 
@@ -39,7 +39,7 @@ cd ../odiel-actualizado
 python -m jupyterlab
 ```
 
-Tus respuestas se quedan en la carpeta anterior. Para entrenar en la nueva, copia también `multisource/` si ya descargaste los datos. Mantén juntos los cuadernos, `practica.py`, `modelos_uav.py` y `datos/`.
+Tus respuestas se quedan en la carpeta anterior. Para entrenar en la nueva, copia también `multisource/` si ya descargaste los datos. Mantén juntos los cuadernos, `practica.py`, `modelos_uav.py`, `crackformer.py` y `datos/`.
 
 ## Cuadernos disponibles
 
@@ -59,6 +59,19 @@ Tus respuestas se quedan en la carpeta anterior. Para entrenar en la nueva, copi
 | [04 · U-Net](04-unet.ipynb) | ¿Cómo calculamos Dice, IoU, precisión y exhaustividad? ¿Cómo se ajustan los pesos de U-Net? |
 | [05 · U-Net++](05-unetpp.ipynb) | ¿Cómo cambia la máscara al modificar el umbral? |
 | [06 · DeepLabV3+](06-deeplabv3plus.ipynb) | ¿Cómo ayuda el contexto a distinguir una sombra de una fisura? |
+| [07 · SegFormer](07-segformer.ipynb) | ¿Qué imágenes reservamos para comprobar una mejora? |
+| [08 · CrackFormer-II](08-crackformer.ipynb) | ¿Qué significa que solo se confirme una pequeña parte de las marcas? |
+| [09 · Comparación y aplicación al Odiel](09-comparacion-y-carrilbici.ipynb) | ¿Qué red mide mejor la longitud de las fisuras en las imágenes de prueba? |
+
+### De los trazos al presupuesto
+
+| Cuaderno | Decisión principal |
+|---|---|
+| [10 · Medición en metros](10-medicion-en-metros.ipynb) | ¿Cómo se mide el eje de una fisura y qué efecto tienen los bordes? |
+| [11 · Inventario y campo](11-inventario-y-campo.ipynb) | ¿Qué tramos revisarías primero y cómo anotarías sus fisuras? |
+| [12 · Presupuesto](12-presupuesto.ipynb) | ¿Cuánto costarían el material, la mano de obra y el desplazamiento? |
+
+El **09** compara las diez versiones de referencia en las mismas 64 fotografías de prueba y revisa sus marcas en el Odiel. Los cuadernos **10–12** usan un inventario distinto de **88,58 m de posibles fisuras** para practicar la medición, la inspección y la simulación de costes. Las longitudes están pendientes de comprobación en campo y los precios son ficticios.
 
 ## Qué necesitas
 
@@ -71,9 +84,11 @@ python -m jupyterlab
 
 Usa un kernel de Python 3.11 o posterior con IPython. En este modo puedes trabajar sin conexión, sin GPU y sin descargar pesos. Las respuestas se corrigen en tu equipo.
 
-## Entrenar en los cuadernos 04 a 06
+<a name="entrenar-en-los-cuadernos-04-a-06"></a>
 
-El [cuaderno 04](04-unet.ipynb) explica cada paso del ajuste de U-Net. En el 05 y el 06, la definición de las redes, la lectura de datos y la validación están en [modelos_uav.py](modelos_uav.py). En los tres puedes seguir en las celdas qué capas se ajustan, cómo se actualizan los pesos y qué época se conserva.
+## Entrenar en los cuadernos 04 a 08
+
+El [cuaderno 04](04-unet.ipynb) explica cada paso del ajuste de U-Net. Los cuatro siguientes usan [modelos_uav.py](modelos_uav.py) para la lectura de datos y la validación. La arquitectura del 08 está en [crackformer.py](crackformer.py). En los cinco cuadernos puedes seguir en las celdas qué capas se ajustan, cómo se actualizan los pesos y qué época se conserva.
 
 1. Para el ajuste real, instala [PyTorch](https://pytorch.org/get-started/locally/) en el mismo entorno que Jupyter y ejecuta `python -m pip install numpy pillow matplotlib`. Se puede usar CPU o una GPU con CUDA.
 2. Desde [Multi-Source en Zenodo](https://zenodo.org/records/22697998), descarga `03_uav_low_3_10m.zip`, `splits.zip` y `models.zip`. Reserva unos 6 GB para los archivos y su extracción. Descomprime los tres en `multisource/` junto al cuaderno. Comprueba que tienes estas rutas:
@@ -83,20 +98,22 @@ El [cuaderno 04](04-unet.ipynb) explica cada paso del ajuste de U-Net. En el 05 
    ├── models/unet_best_by_val_dice.pt
    ├── models/unetpp_best_by_val_dice.pt
    ├── models/deeplabv3plus_best_by_val_dice.pt
+   ├── models/segformer_best_by_val_dice.pt
    ├── splits/final_split_all_groups.csv
    ├── uav_3_Meter/     (Images/ y Masks/)
    ├── uav_6_Meter/     (Images/ y Masks/)
    └── uav_10_Meter/    (Images/ y Masks/)
    ```
 
-3. En **Configura tu experimento**, activa el entrenamiento y elige un número entero positivo de épocas. Por ejemplo:
+3. Solo para entrenar en el **08**, descarga también los [pesos de CrackFormer-II entrenados con Crack537](https://drive.google.com/file/d/1A5m_rsFcwONii1fi_39jZ-HcTeLw7Rvb/view?usp=share_link) y guarda el archivo en `multisource/models/crack537.pth`. El cuaderno comprueba la huella del archivo antes de cargarlo.
+4. En **Configura tu experimento**, activa el entrenamiento y elige un número entero positivo de épocas. Por ejemplo:
 
    ```python
    EJECUTAR_MODELO = True
    EPOCAS = 3
    ```
 
-4. Reinicia el kernel y ejecuta todas las celdas. La época 0 evalúa los pesos originales. Con `EPOCAS = 3` obtendrás cuatro filas: 0, 1, 2 y 3. Compara el Dice de validación de la última época con el de las anteriores. ¿Con cuál te quedarías?
+5. Reinicia el kernel y ejecuta todas las celdas. La época 0 evalúa los pesos originales. Con `EPOCAS = 3` obtendrás cuatro filas: 0, 1, 2 y 3. Compara el Dice de validación de la última época con el de las anteriores. ¿Con cuál te quedarías?
 
 Cada ejecución parte de los pesos originales y reemplaza los resultados de esa red en `mis-resultados/`. Por ejemplo, en el 04, `pesos/unet_uav.pt` conserva los parámetros entrenables de la mejor época ajustada, `unet_epocas.csv` resume el ajuste y `unet_umbrales.csv` detalla la validación. Copia esos archivos antes de repetir si quieres conservarlos.
 

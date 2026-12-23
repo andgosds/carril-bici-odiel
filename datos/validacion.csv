@@ -1,0 +1,11 @@
+modelo,version,epoca,umbral,dice_val
+U-Net,original,0,0.25,0.557156637153835
+U-Net,ajustada,2,0.05,0.5536889291791667
+U-Net++,original,0,0.5,0.5568526979568458
+U-Net++,ajustada,2,0.05,0.5573606124246325
+DeepLabV3+,original,0,0.15,0.5227293330964183
+DeepLabV3+,ajustada,1,0.05,0.5217210953975934
+SegFormer,original,0,0.45,0.5242577755626636
+SegFormer,ajustada,1,0.15,0.5271475326074198
+CrackFormer-II,original,0,0.25,0.16966248684106874
+CrackFormer-II,ajustada,2,0.2,0.18571995504801184

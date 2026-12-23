@@ -4,3 +4,4 @@ __pycache__/
 multisource/
 *.zip
 *.pt
+*.pth

@@ -1,4 +1,4 @@
-"""Capas, lectura de Multi-Source y validación de los cuadernos 05 y 06.
+"""Capas, lectura de Multi-Source y validación de los cuadernos 05 a 08.
 
 El bucle que actualiza los pesos se encuentra en cada cuaderno. Las métricas
 y el formato de los pares siguen el ejemplo paso a paso del cuaderno 04.
@@ -229,3 +229,89 @@ class DeepLab(nn.Module):
         contexto = ampliar(self.aspp.project(torch.cat(ramas,1)), detalle)
         mezcla = torch.cat([contexto,self.low_level_project(detalle)],1)
         return ampliar(self.decoder(mezcla), x)
+
+
+def secuencia(mapa):
+    return mapa.flatten(2).transpose(1,2)
+
+
+def imagen(tokens, h, w):
+    return tokens.transpose(1,2).reshape(len(tokens),-1,h,w)
+
+
+class Atencion(nn.Module):
+    """Cada consulta puede utilizar información de toda la ventana."""
+    def __init__(self, canales, cabezas, reduccion):
+        super().__init__()
+        self.cabezas = cabezas
+        self.q = nn.Linear(canales, canales)
+        self.kv = nn.Linear(canales, 2*canales)
+        self.proj = nn.Linear(canales, canales)
+        if reduccion>1:
+            self.sr = nn.Conv2d(canales, canales, reduccion, stride=reduccion)
+            self.norm = nn.LayerNorm(canales)
+
+    def forward(self, x, h, w):
+        b,n,c = x.shape
+        def dividir(a):
+            return a.reshape(b,-1,self.cabezas,c//self.cabezas).transpose(1,2)
+        contexto = self.norm(secuencia(self.sr(imagen(x,h,w)))) if hasattr(self,'sr') else x
+        q = dividir(self.q(x))
+        k,v = map(dividir, self.kv(contexto).chunk(2,dim=-1))
+        pesos = ((q @ k.transpose(-2,-1)) * (c//self.cabezas)**(-.5)).softmax(-1)
+        return self.proj((pesos @ v).transpose(1,2).reshape(b,n,c))
+
+
+class BloqueAtencion(nn.Module):
+    def __init__(self, c, cabezas, reduccion):
+        super().__init__()
+        self.norm1 = nn.LayerNorm(c)
+        self.attn = Atencion(c,cabezas,reduccion)
+        self.norm2 = nn.LayerNorm(c)
+        self.ffn = nn.Module()
+        self.ffn.fc1 = nn.Linear(c,4*c)
+        self.ffn.dwconv = nn.Module()
+        self.ffn.dwconv.dwconv = nn.Conv2d(4*c,4*c,3,padding=1,groups=4*c)
+        self.ffn.fc2 = nn.Linear(4*c,c)
+
+    def forward(self, x, h, w):
+        x = x + self.attn(self.norm1(x),h,w)
+        f = self.ffn
+        detalle = f.dwconv.dwconv(imagen(f.fc1(self.norm2(x)),h,w))
+        return x + f.fc2(F.gelu(secuencia(detalle)))
+
+
+class SegFormer(nn.Module):
+    def __init__(self):
+        super().__init__()
+        e = self.encoder = nn.Module()
+        d = self.decode_head = nn.Module()
+        a = 3
+        for i,(c,r) in enumerate(zip((32,64,160,256),(8,4,2,1)),1):
+            k,paso = (7,4) if i==1 else (3,2)
+            parche = nn.Module()
+            parche.proj = nn.Conv2d(a,c,k,stride=paso,padding=k//2)
+            parche.norm = nn.LayerNorm(c)
+            e.add_module(f'patch_embed{i}',parche)
+            e.add_module(f'block{i}',nn.ModuleList([BloqueAtencion(c,c//32,r) for _ in range(2)]))
+            e.add_module(f'norm{i}',nn.LayerNorm(c))
+            d.add_module(f'linear_c{i}',nn.Conv2d(c,256,1))
+            a = c
+        d.fuse = capas(1024,256,dropout=True)
+        d.classifier = nn.Conv2d(256,1,1)
+
+    def forward(self, x):
+        e,d = self.encoder,self.decode_head
+        actual = x
+        niveles = []
+        for i in range(1,5):
+            parche = getattr(e,f'patch_embed{i}')
+            mapa = parche.proj(actual)
+            h,w = mapa.shape[-2:]
+            tokens = parche.norm(secuencia(mapa))
+            for bloque in getattr(e,f'block{i}'):
+                tokens = bloque(tokens,h,w)
+            actual = imagen(getattr(e,f'norm{i}')(tokens),h,w)
+            rasgos = getattr(d,f'linear_c{i}')(actual)
+            niveles.append(ampliar(rasgos,niveles[0],False) if niveles else rasgos)
+        return ampliar(d.classifier(d.fuse(torch.cat(niveles,1))),x,False)
